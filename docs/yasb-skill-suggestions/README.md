@@ -1,15 +1,15 @@
 # Suggestions for the yasb skill
 
-These are changes we'd suggest for amnweb's [yasb skill](https://github.com/amnweb/yasb-skills/tree/main/plugins/yasb/skills/yasb),
+These are changes I'd suggest for amnweb's [yasb skill](https://github.com/amnweb/yasb-skills/tree/main/plugins/yasb/skills/yasb),
 so that agents avoid the mistakes yasb-uxlint keeps finding in addons. They're written against the skill as of commit
 `7180dfe` (2026-12-07).
 
 Most of them come from one run: every addon in yasb-addons, 14 of them, tested on the screen with `--full`. That was
-276 tests. 220 of them failed, and 458 of the 5,726 checks they ran failed. The rest come from building our own addons
-and from watching fresh agents test addons using nothing but the skill. Where a suggestion is our judgement and not
-something a run showed, it says so.
+276 tests. 220 of them failed, and 458 of the 5,726 checks they ran failed. The rest come from building my own addons
+and from watching fresh agents test addons with nothing but the skill to go on. Where a suggestion is my judgement and
+not something a run showed, it says so.
 
-Rule text in quotes is written to drop into the skill as it stands.
+Rule text in quotes is written in the skill's style, so it can go in as it is.
 
 ## 1. The examples
 
@@ -35,8 +35,8 @@ Agents copy `assets/Widget.qml` and the guide's examples closely, so a gap there
 > opened from the keyboard.
 
 This was the most common failure: 184 tests, mostly day cells, list rows and tiles built from a `MouseArea`. Three
-addons lacked the template's keyboard lines on the widget (52 tests). A clip cut off the focus ring in 41 tests, and in 4 the
-focus moved to a row out of sight.
+addons lacked the template's keyboard lines on the widget (52 tests). A clip cut off the focus ring in 41 tests, and
+in 4 the focus moved to a row out of sight.
 
 ### Text colours
 
@@ -75,12 +75,12 @@ Three popups, 541 to 650 px tall, had nothing that scrolled. Four addons' popups
 > service is down, slow or answers with an error, or a file is missing or broken, show what went wrong and a way to
 > try again.
 
-To test addons we had to fake each of these: a service on a dead port, slow and failing answers, broken files. The
+To test addons I had to fake each of these: a service on a dead port, slow and failing answers, broken files. The
 popups that opened blank or half-filled were missing one of these states.
 
 ### Work while nothing shows
 
-Rule 8 covers YASB's services. We'd extend it:
+Rule 8 covers YASB's services. I'd extend it:
 
 > The same goes for a `Process` with an `interval`, a `Timer`, and repeated requests: tie them to `root.visible` or
 > `popup.visible`. When the bar itself shows the data, refresh no more often than every 30 seconds. A `Timer` that
@@ -105,7 +105,7 @@ One addon logged `Cannot read property 'itemRadius' of null` on every reload, in
 ### Settings people change
 
 Rule 2 puts every option in the `Settings` component. Rule 10 says an addon update replaces the addon's folder. So a
-user who changes an option in the file loses it at the next update. Our own addons follow this rule:
+user who changes an option in the file loses it at the next update. My own addons follow this rule:
 
 > **Changing options.** Options people are expected to change get a control in the widget, such as a menu item, a
 > settings view or a right-click, and are saved in the DataFolder. The `Settings` values stay as the defaults.
@@ -116,7 +116,7 @@ If the skill takes this on, a few details for settings views, from building one:
 - Shift with the arrows, or PageUp and PageDown, change it in bigger steps.
 - In a settings view inside a `ScrollView`, Tab scrolls to the control it focuses.
 
-This one is our view, not a run result.
+This one is my view, not a run result.
 
 ## 3. Themes
 
@@ -142,24 +142,24 @@ And a new step:
 
 ## 5. Smaller points
 
-These are worth a look but less certain, or our judgement:
+These are less certain, or my own judgement, but worth a look.
 
-- **Escape after a combo box.** In one addon, once its `ComboBox` list (with `popup.popupType: Popup.Window`) had been
-  used, three presses of Escape didn't close the popup, because the focus stayed with the list's window. We haven't
-  confirmed the cause. If it holds, the fix goes with rule 4.
-- **Layout jumps.** In 14 tests the popup moved by more than 4 px after opening, as data arrived. Hold the space, or a
+- In one addon, once its `ComboBox` list (with `popup.popupType: Popup.Window`) had been used, three presses of Escape
+  didn't close the popup. The focus seems to stay with the list's window, but I haven't confirmed that. If it holds,
+  the fix belongs with rule 4.
+- In 14 tests the popup moved by more than 4 px after opening, as data arrived. Hold the space, or a
   placeholder the same size, until the data comes.
-- **Opening files and links.** `Qt.openUrlExternally` opens a file, folder or URL without a `Process` and its command
+- `Qt.openUrlExternally` opens a file, folder or URL without a `Process` and its command
   line.
-- **Process commands.** Give `command` as a list of arguments, never one string built from data such as a file path.
+- A `Process` should get its `command` as a list of arguments, never one string built from data such as a file path.
   Run PowerShell from a fixed `.ps1` beside the widget and pass values as arguments.
-- **Toasts.** Send a toast when something changes, as the guide's CPU example does, not on every poll. Give users a
+- Send a toast when something changes, as the guide's CPU example does, not on every poll. Give users a
   setting to turn toasts off.
-- **Dates and times.** Format them with `Qt.formatDateTime` and the user's locale, and try midnight and the end of a
+- Format dates and times with `Qt.formatDateTime` and the user's locale, and try them at midnight and at the end of a
   month.
-- **The submission screenshot.** `guide-addons.md` asks for a square screenshot of at least 800×800 px. A picture of
-  the open popup at 200% on a plain background does it.
-- **check.py.** Two simple file checks would catch some of this before running anything: a hex colour outside
+- `guide-addons.md` asks for a square screenshot of at least 800×800 px. A picture of
+  the open popup at 200% on a plain background works well.
+- Two simple checks in `check.py` would catch some of this before anything runs: a hex colour outside
   `component Settings`, and a `Text` with no `color`.
-- **AGENTS.md.** Its list of the rules that break widgets most often could add two: everything you can click works
+- The list in `templates/AGENTS.md` of the rules that break widgets most often could add two: everything you can click works
   from the keyboard, and readable text uses `text` or `textSecondary`.
