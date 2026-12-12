@@ -1,16 +1,5 @@
 # Suggestions for the yasb skill
 
-These are changes I'd suggest for amnweb's [yasb skill](https://github.com/amnweb/yasb-skills/tree/main/plugins/yasb/skills/yasb),
-so that agents avoid the mistakes yasb-uxlint keeps finding in addons. They're written against the skill as of commit
-`7180dfe` (2026-12-07).
-
-Most of them come from one run: every addon in yasb-addons, 14 of them, tested on the screen with `--full`. That was
-276 tests. 220 of them failed, and 458 of the 5,726 checks they ran failed. The rest come from building my own addons
-and from watching fresh agents test addons with nothing but the skill to go on. Where a suggestion is my judgement and
-not something a run showed, it says so.
-
-Rule text in quotes is written in the skill's style, so it can go in as it is.
-
 ## 1. The examples
 
 Agents copy `assets/Widget.qml` and the guide's examples closely, so a gap there turns up in many addons. Four fixes:
